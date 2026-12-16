@@ -1,0 +1,49 @@
+
+def ROL(value, positions):
+    print("\n--- Rotate Left Without Carry (ROL) ---")
+    print("Original:", format(value, '08b'))
+
+    for i in range(positions):
+        msb = (value >> 7) & 1
+        value = ((value << 1) & 0xFF) | msb
+        print("Step", i + 1, ":", format(value, '08b'))
+
+    print("Final Result:", format(value, '08b'))
+
+
+def RCL(value, positions, carry=0):
+    print("\n--- Rotate Left Through Carry (RCL) ---")
+    print("Initial Carry:", carry)
+    print("Original:", format(value, '08b'))
+
+    for i in range(positions):
+        msb = (value >> 7) & 1
+        value = ((value << 1) & 0xFF) | carry
+        carry = msb
+
+        print("Step", i + 1, ": Carry =", carry,
+              "Binary =", format(value, '08b'))
+
+    print("Final Result:", format(value, '08b'))
+    print("Final Carry:", carry)
+
+
+number = int('10110110', 2)
+
+ROL(number, 2)
+RCL(number, 2, 0)
+
+output-------
+--- Rotate Left Without Carry (ROL) ---
+Original: 10110110
+Step 1 : 01101101
+Step 2 : 11011010
+Final Result: 11011010
+
+--- Rotate Left Through Carry (RCL) ---
+Initial Carry: 0
+Original: 10110110
+Step 1 : Carry = 1 Binary = 01101100
+Step 2 : Carry = 0 Binary = 11011001
+Final Result: 11011001
+Final Carry: 0
