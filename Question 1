@@ -1,0 +1,56 @@
+
+def to_binary(n):
+    return format(n & 0xFF, '08b')
+
+def signed_value(n):
+    return n if n < 128 else n - 256
+
+def subtract(a, b):
+    A = a & 0xFF
+    B = b & 0xFF
+
+    # 2's complement of B
+    B_comp = (~B + 1) & 0xFF
+
+    # Binary addition
+    result = (A + B_comp) & 0xFF
+
+    # Signed overflow detection
+    overflow = ((A ^ B) & (A ^ result) & 0x80) != 0
+
+    return result, overflow, B_comp
+
+expressions = [
+    (45, 19),
+    (-35, -12)
+]
+
+for a, b in expressions:
+    result, overflow, B_comp = subtract(a, b)
+
+    print("\nExpression:", a, "-", b)
+    print("First Operand :", to_binary(a))
+    print("Second Operand:", to_binary(b))
+    print("2's Complement:", to_binary(B_comp))
+
+    print("Binary Result :", to_binary(result))
+    print("Decimal Result:", signed_value(result))
+    print("Overflow      :", overflow)
+
+
+output-----
+Expression: 45 - 19
+First Operand : 00101101
+Second Operand: 00010011
+2's Complement: 11101101
+Binary Result : 00011010
+Decimal Result: 26
+Overflow      : False
+
+Expression: -35 - -12
+First Operand : 11011101
+Second Operand: 11110100
+2's Complement: 00001100
+Binary Result : 11101001
+Decimal Result: -23
+Overflow      : False
